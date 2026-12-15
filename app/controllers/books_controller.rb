@@ -1,5 +1,6 @@
 class BooksController < ApplicationController
   def index
+    @books = Book.all
     @book = Book.new
   end
 
@@ -7,10 +8,11 @@ class BooksController < ApplicationController
     @book = Book.new(book_params)
     @book.user_id = Current.user.id
     @book.save
-    edirect_to book_path(@book.id)
+    redirect_to book_path(@book.id)
   end
 
   def show
+    @book = Book.find(params[:id])
   end
 
   def edit
