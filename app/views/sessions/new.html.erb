@@ -1,11 +1,26 @@
+<h2>Log in</h2>
+
 <%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
 <%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
 
 <%= form_with url: session_path do |form| %>
-  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %><br>
-  <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
-  <%= form.submit "Sign in" %>
+
+  <div>
+    <%= form.label :name %><br>
+    <%= form.text_field :name, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your name", value: params[:name] %><br>
+  </div>
+
+  <div>
+    <%= form.label :passwor%><br>
+    <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
+  </div>
+
+  <div>
+    <%= form.submit "Log in" %>
+  </div>
+
 <% end %>
 <br>
 
+<%= link_to "Sign up", new_user_path %><br>
 <%= link_to "Forgot password?", new_password_path %>
