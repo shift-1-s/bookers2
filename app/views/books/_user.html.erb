@@ -17,7 +17,11 @@
       <th>introduction</th>
       <td><%= user.introduction %></td>
     </tr>
-    
+
   </tbody>
 
 </table>
+
+<%= link_to edit_user_path(user) do %>
+  ⚙️
+<% end %>
