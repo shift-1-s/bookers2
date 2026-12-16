@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  resources :books, only: [:new, :create, :edit, :index, :show]
+  resources :books, only: [:new, :create, :edit, :index, :show, :destroy]
   resources :users, only: [:new, :create] , path_names: { new: 'sign_up' }
 
   resource :session
