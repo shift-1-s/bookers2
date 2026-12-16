@@ -20,48 +20,61 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <script src="https://kit.fontawesome.com/dbd82451c8.js" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <%= javascript_importmap_tags %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <header>
-      <h3>Bookers</h3>
+    <header class="bg-dark text-white ">
+      <nav class="container-fluid">
+        <div class="d-flex justify-content-between align-items-center h-100">
 
-      <% if authenticated? %>
-        <li>
-          <%= link_to "Home", books_path %>
-        </li>
-        <li>
-          <p>User</p>
-        </li>
-        <li>
-          <p>Books</p>
-        </li>
-        <li>
-          <%= link_to "Log out", session_path, data: { turbo_method: :delete } %>
-        </li>
+          <h3 class="mb-0">Bookers</h3>
 
-      <% else %>
-        <li>
-          <%= link_to "Home", root_path %>
-        </li>
-        <li>
-          <%= link_to "About", about_path %>
-        </li>
-        <li>
-          <%= link_to "Sign up", new_user_path %>
-        </li>
-        <li>
-          <%= link_to "Log in", new_session_path %>
-        </li>
-      <% end %>
+          <ul class="nav">
+            <% if authenticated? %>
+              <li class="nav-item">
+                <%= link_to "Home", books_path, class: "nav-link text-white" %>
+              </li>
+              <li class="nav-item">
+                User
+              </li>
+              <li class="nav-item">
+                Books
+              </li>
+              <li class="nav-item">
+                <%= link_to "Log out", session_path, data: { turbo_method: :delete } , class: "nav-link text-white" %>
+              </li>
+
+            <% else %>
+              <li class="nav-item">
+                <%= link_to "Home", root_path, class: "nav-link text-white"  %>
+              </li>
+              <li class="nav-item">
+                <%= link_to "About", about_path, class: "nav-link text-white"  %>
+              </li>
+              <li class="nav-item">
+                <%= link_to "Sign up", new_user_path, class: "nav-link text-white"  %>
+              </li>
+              <li class="nav-item">
+                <%= link_to "Log in", new_session_path, class: "nav-link text-white"  %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </nav>
     </header>
 
     <%= yield %>
 
     <footer>
-      <p>CopyRight Infratop.inc</p>
+      <p class="text-center">CopyRight Infratop.inc</p>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
   </body>
 
 </html>

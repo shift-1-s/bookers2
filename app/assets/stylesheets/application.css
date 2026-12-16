@@ -8,3 +8,13 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+ header {
+  padding-left: 100px;
+  padding-right: 100px;
+  height: 50px;
+ }
+
+header .container-fluid {
+  height: 100%;
+}
