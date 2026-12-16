@@ -1,5 +1,24 @@
 <%= render 'book', books: @books %>
 
+<h1>Book detail</h1>
 
-<h1>Books#show</h1>
-<p>Find me in app/views/books/show.html.erb</p>
+<table>
+  <thead>
+    <tr>
+      <td>
+      <%# ユーザーページ作成後リンクをつける %>
+      
+        <%= image_tag 'no_image.jpg' %><br>
+        <%= @book.user.name %>
+      </td>
+
+      <td>
+        <%= @book.title %>
+      </td>
+
+      <td>
+        <%= @book.body %>
+      </td>
+    <tr>
+</table>
+
