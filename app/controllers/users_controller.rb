@@ -28,6 +28,6 @@ class UsersController < ApplicationController
   private
  
   def user_params
-    params.require(:user).permit(:name, :email_address, :password, :password_confirmation, :introduction, :image)
+    params.require(:user).permit(:name, :email_address, :password, :password_confirmation, :introduction, :profile_image)
   end
 end
