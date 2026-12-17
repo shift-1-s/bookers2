@@ -35,3 +35,77 @@ header .container-fluid {
    width: 80% !important;
 }
 
+.index-box {
+  width: 85%;
+}
+
+.index-main {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.book-table {
+  border-top: 1px solid;
+}
+
+.book-table thead th {
+  border-bottom: 2px solid #dee2e6;
+}
+
+.book-table tbody td {
+  padding: 12px;
+}
+
+.book-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.book-table th:nth-child(1),
+.book-table td:nth-child(1) {
+  width: 30%;
+}
+
+.book-table th:nth-child(2),
+.book-table td:nth-child(2) {
+  width: 40%;
+}
+
+.book-table th:nth-child(3),
+.book-table td:nth-child(3) {
+  width: 30%;
+}
+
+.user-set{
+  padding: 20px;
+}
+
+.user-table {
+  border-top: 1px solid;
+  margin-bottom: 10px;
+}
+
+.user-table tbody tr:last-child td, 
+.user-table tbody tr:last-child th{
+  border-bottom: none;
+}
+
+.edit-btn {
+ display: inline-block;
+ width: 100%;
+  border: 1px solid #6c757d !important;
+  text-align: center;
+}
+
+.book-new-main {
+  padding: 20px !important;
+}
+
+.btn-createbook {
+  background-color: rgb(70, 195, 76)!important;
+  color: white !important;
+}
+
+.book-text {
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+}

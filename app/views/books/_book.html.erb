@@ -1,12 +1,18 @@
-<h1>New book</h1>
+<div class="book-new-main mt-2">
+  <h2>New book</h2>
 
-<%= form_with model: @book, url: '/books', method: :post do |f| %>
-  <h4>Title</h4>
-  <%= f.text_field :title %>
-	
-  <h4>Opinion</h4>
-  <%= f.text_area :body %><br>
-	
-  <%= f.submit 'Create Book' %>
-<% end %>
+  <%= form_with model: @book, url: '/books', method: :post do |f| %>
+    
+    <div>
+      <%= f.label :title,class:"mb-2" %><br>
+      <%= f.text_field :title,class:"w-100 book-text" %>
+    </div>
 
+    <div class="mt-3">
+      <%= f.label :Opinion,class:"mb-2" %><br>
+      <%= f.text_area :body, class:"w-100 book-text" %><br>
+    </div>
+
+    <%= f.submit 'Create Book' ,class: "btn btn-createbook btn mt-2"%>
+  <% end %>
+</div>

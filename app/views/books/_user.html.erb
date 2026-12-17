@@ -1,27 +1,30 @@
-<h1>User info</h1>
+<div class="user-set">
+  <h2>User info</h2>
 
-<div>
-  <%= image_tag user.get_profile_image(100,100) %>
+  <div>
+    <%= image_tag user.get_profile_image(100,100) %>
+  </div>
+
+  <table class="table user-table">
+
+    <tbody>
+
+      <tr>
+        <th>name</th>
+        <td><strong><%= user.name %></strong></td>
+      </tr>
+
+      <tr>
+        <th>introduction</th>
+        <td><strong><%= user.introduction %></strong></td>
+      </tr>
+
+    </tbody>
+
+  </table>
 </div>
 
-<table>
+  <%= link_to edit_user_path(user), class: "btn edit-btn btn-sm mt-3 mb-2" do %>
+      <i class="fa-solid fa-user-gear"></i>
+  <% end %>
 
-  <tbody>
-
-    <tr>
-      <th>name</th>
-      <td><%= user.name %></td>
-    </tr>
-
-    <tr>
-      <th>introduction</th>
-      <td><%= user.introduction %></td>
-    </tr>
-
-  </tbody>
-
-</table>
-
-<%= link_to edit_user_path(user) do %>
-  ⚙️
-<% end %>
