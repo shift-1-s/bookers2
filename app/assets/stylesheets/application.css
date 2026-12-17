@@ -90,10 +90,15 @@ header .container-fluid {
 }
 
 .edit-btn {
- display: inline-block;
- width: 100%;
+  display: inline-block;
+  width: 100%;
   border: 1px solid #6c757d !important;
   text-align: center;
+}
+
+.edit-btn:hover {
+  background-color: #84888a !important;
+  color: #FFF!important;
 }
 
 .book-new-main {
@@ -115,3 +120,10 @@ header .container-fluid {
   border-radius: 4px;
   padding: 8px;
 }
+
+.show-table td{
+  border-top: 1px solid #dee2e6;
+  border-bottom: none;
+  padding: 10px !important;
+}
+

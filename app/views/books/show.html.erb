@@ -1,32 +1,45 @@
-<%= render 'book', books: @books %>
+<div class="container-fluid index-main">
+  <div class="d-flex justify-content-center">
+    <div class="row index-box">
 
-<h1>Book detail</h1>
+      <div class="col-xl-3">
+      <%= render 'user', user: @user %>
+      <%= render 'book', book: Book.new %>
+      </div>
 
-<table>
-  <thead>
-    <tr>
-      <td>
-      <%# ユーザーページ作成後リンクをつける %>
+      
+      <div class="col-xl-8 offset-1">
 
-        <%= image_tag 'no_image.jpg' %><br>
-        <%= @book.user.name %>
-      </td>
+        <h2>Book detail</h2>
 
-      <td>
-        <%= @book.title %>
-      </td>
+        <table class="table show-table">
+          <tbody>
+            <tr>
 
-      <td>
-        <%= @book.body %>
-      </td>
+              <td>
+                <%= image_tag @book.user.get_profile_image(100, 100)  %><br>
+                <%= link_to @book.user.name, books_path,class: "text-decoration-none" %>
+              </td>
 
-      <td>
-        <%= link_to "Edit", edit_book_path(@book) %>
-      </td>
+              <td>
+                <%= link_to @book.title , book_path(@book),class: "text-decoration-none" %>
+              </td>
 
-      <td>
-        <%= link_to "Destroy", book_path(@book), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？"} %>
-      </td>
-    <tr>
-</table>
+              <td>
+                <%= @book.body %>
+              </td>
 
+              <td>
+                <%= link_to "Edit", edit_book_path(@book) ,class: "btn btn-success btn-sm"%>
+              </td>
+
+              <td>
+                <%= link_to "Destroy", book_path(@book), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？"},class: "btn btn-danger btn-sm" %>
+              </td>
+            <tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

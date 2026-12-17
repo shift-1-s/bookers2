@@ -1,7 +1,7 @@
 <div class="book-new-main mt-2">
   <h2>New book</h2>
 
-  <%= form_with model: @book, url: '/books', method: :post do |f| %>
+  <%= form_with model: book, url: '/books', method: :post do |f| %>
     
     <div>
       <%= f.label :title,class:"mb-2" %><br>
