@@ -12,9 +12,23 @@
  header {
   padding-left: 100px;
   padding-right: 100px;
-  height: 50px;
+  height: 60px;
  }
 
 header .container-fluid {
   height: 100%;
+}
+
+.top-text .col-xl-10 {
+  margin: 30px;
+}
+
+.btn-login {
+  background-color: rgb(74, 175, 209) !important;
+  color: white !important;
+}
+
+.btn-signin {
+   background-color: rgb(70, 195, 76)!important;
+  color: white !important;
 }
