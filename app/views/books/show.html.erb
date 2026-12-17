@@ -18,7 +18,7 @@
 
               <td>
                 <%= image_tag @book.user.get_profile_image(100, 100)  %><br>
-                <%= link_to @book.user.name, books_path,class: "text-decoration-none" %>
+                <%= link_to @book.user.name, user_path(@user),class: "text-decoration-none" %>
               </td>
 
               <td>
