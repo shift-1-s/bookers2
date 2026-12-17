@@ -86,7 +86,7 @@ header .container-fluid {
 
 .user-table tbody tr:last-child td, 
 .user-table tbody tr:last-child th{
-  border-bottom: none;
+  border-bottom: none !important;
 }
 
 .edit-btn {

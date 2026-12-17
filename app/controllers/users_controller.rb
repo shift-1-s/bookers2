@@ -11,6 +11,11 @@ class UsersController < ApplicationController
     @book = Book.new
   end
 
+  def index
+    @user = Current.user
+    @users = User.all
+  end
+
   def create
     @user = User.new(user_params)
     if @user.save

@@ -37,11 +37,11 @@
             <% if authenticated? %>
               <li class="nav-item d-flex align-items-center me-3">
                 <i class="fa-solid fa-house"></i>
-                <%= link_to "Home", root_path, class: "nav-link text-white px-1"%>
+                <%= link_to "Home", user_path(Current.user), class: "nav-link text-white px-1"%>
               </li>
               <li class="nav-item d-flex align-items-center me-3">
                 <i class="fa-solid fa-users"></i>
-                User
+                <%= link_to "User", users_path, class: "nav-link text-white px-1"%>
               </li>
               <li class="nav-item d-flex align-items-center me-3">
                 <i class="fa-solid fa-book-open"></i>
