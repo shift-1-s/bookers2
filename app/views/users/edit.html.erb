@@ -1,19 +1,29 @@
-<h2>User info</h2>
-<%= form_with model: @user do |f| %>
-  <div>
-    <label for="inputName">Name</label><br>
-    <%= f.text_field :name, autofocus: true, id:"inputName", placeholder:"名前"%>
-  </div>
+<div class="container-fluid ">
+  <div class="d-flex justify-content-center">
+    <div class="row mt-4 mb-5">
+      
+        <h2>User info</h2>
+        <%= form_with model: @user do |f| %>
+          <div class="mt-2">
+            <label for="inputName">Name</label><br>
+            <%= f.text_field :name, autofocus: true, id:"inputName", placeholder:"名前",class:"w-100 mt-2 user-text"%>
+          </div>
 
-  <div>
-    <label for="inputImage">Image</label><br>
-    <%= f.file_field :profile_image, placeholder: "プロフィール画像", accept: "image/*" %>  
-  </div>
+          <div class="mt-3">
+            <label for="inputImage">Image</label><br>
+            <%= f.file_field :profile_image, placeholder: "プロフィール画像", accept: "image/*" ,class:" mt-2"%>  
+          </div>
 
-  <div>
-    <label for="inputIntroduction">Introduction</label><br>
-    <%= f.text_area :introduction, autofocus: true, id:"inputIntroduction"%>
-  </div>
+          <div class="mt-3">
+            <label for="inputIntroduction">Introduction</label><br>
+            <%= f.text_area :introduction, autofocus: true, id:"inputIntroduction",class:"w-100 mt-2 user-text"%>
+          </div>
 
-  <%= f.submit "Update User" %>
-<% end %>
+          <div class="mt-2">
+            <%= f.submit "Update User" ,class: "btn btn-secondary"%>
+          </div>
+        <% end %>
+      
+    </div>
+  </div>
+</div>
