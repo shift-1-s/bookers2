@@ -1,26 +1,37 @@
-<h2>Log in</h2>
+<div class="container" > 
+  <div class="row ms-5">
+    <div class="col-xl-3 mt-4">
+      <h2>Log in</h2>
 
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
-<%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+      <%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+      <%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
 
-<%= form_with url: session_path do |form| %>
 
-  <div>
-    <%= form.label :name %><br>
-    <%= form.text_field :name, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your name", value: params[:name] %><br>
+      <%= form_with url: session_path do |form| %>
+
+        <div class="mb-1">
+          <%= form.label :name ,class:"mb-2" %><br>
+          <%= form.text_field :name, required: true, autofocus: true, autocomplete: "username", value: params[:name] %><br>
+        </div>
+
+        <div>
+          <%= form.label :password,class:"mb-2" %><br>
+          <%= form.password_field :password, required: true, autocomplete: "current-password" %><br>
+        </div>
+        <div class="mb-3">
+          <%= form.check_box :remember_me %>
+          <%= form.label :remember_me, "Remember me" %>
+        </div>
+
+        <div class="col-xl-3 mt-3">
+          <%= form.submit "Log in" , class: "btn btn-login btn-sm"%>
+        </div>
+
+      <% end %>
+    </div>
   </div>
-
-  <div>
-    <%= form.label :passwor%><br>
-    <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
+  <div class="row mb-3 ms-5">
+      <%= link_to "Sign up", new_user_path, class: "text-decoration-none"%><br>
+      <%= link_to "Forgot password?", new_password_path, class: "text-decoration-none" %>
   </div>
-
-  <div>
-    <%= form.submit "Log in" %>
-  </div>
-
-<% end %>
-<br>
-
-<%= link_to "Sign up", new_user_path %><br>
-<%= link_to "Forgot password?", new_password_path %>
+</div>

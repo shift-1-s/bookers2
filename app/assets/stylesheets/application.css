@@ -26,9 +26,11 @@ header .container-fluid {
 .btn-login {
   background-color: rgb(74, 175, 209) !important;
   color: white !important;
+  width: 80% !important;
 }
 
 .btn-signin {
    background-color: rgb(70, 195, 76)!important;
-  color: white !important;
+   color: white !important;
+   width: 80% !important;
 }

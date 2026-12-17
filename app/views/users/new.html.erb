@@ -1,40 +1,49 @@
-<h2>Sign up</h2>
+<div class="container" > 
+  <div class="row ms-5">
+    <div class="col-xl-3 mt-4">
+      <h2>Sign up</h2>
 
-<%= form_with model: @user, url: users_path do |f| %>
-  <% if @user.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
-      <ul>
-        <% @user.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
+      <%= form_with model: @user, url: users_path do |f| %>
+        <% if @user.errors.any? %>
+          <div id="error_explanation">
+            <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
+            <ul>
+              <% @user.errors.full_messages.each do |msg| %>
+                <li><%= msg %></li>
+              <% end %>
+            </ul>
+          </div>
         <% end %>
-      </ul>
+        
+        <div >
+          <%= f.label :name,class:"mb-2" %><br>
+          <%= f.text_field :name, autofocus: true %>
+        </div>
+
+        <div >
+          <%= f.label :email_address,'Email' ,class:"mb-2"%><br>
+          <%= f.email_field :email_address %>
+        </div>
+
+        <div >
+          <%= f.label :passwor,'Password(6 characters minimum)',class:"mb-2"%><br>
+          <%= f.password_field :password %>
+        </div>
+
+        <div >
+          <%= f.label :password_confirmation,class:"mb-2" %><br>
+          <%= f.password_field :password_confirmation %>
+        </div>
+        <div class="row">
+          <div class="col-xl-4">
+            <%= f.submit "Sign up", class: "btn btn-signin btn-sm" %>
+          </div>
+        </div>
+      <% end %>
     </div>
-  <% end %>
-  
-  <div class="field">
-    <%= f.label :name %><br>
-    <%= f.text_field :name, autofocus: true %>
   </div>
 
-  <div class="field">
-    <%= f.label :email_address,'Email' %><br>
-    <%= f.email_field :email_address %>
+  <div class="row mb-3 ms-5">
+    <%= link_to "Log in", new_session_path, class: "text-decoration-none"%>
   </div>
-
-  <div class="field">
-    <%= f.label :passwor,'Password(6 characters minimum)'%><br>
-    <%= f.password_field :password %>
-  </div>
-
-  <div class="field">
-    <%= f.label :password_confirmation %><br>
-    <%= f.password_field :password_confirmation %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
-
-<%= link_to "Log in", new_password_path %>
+</div>
