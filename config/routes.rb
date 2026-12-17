@@ -1,8 +1,9 @@
 Rails.application.routes.draw do
   resources :books, only: [:new, :create, :edit, :update, :index, :show, :destroy]
+  resource :session, only: [:new, :create ,:destroy], path: 'users', path_names: { new: 'sign_in' }
   resources :users, only: [:new, :create, :index, :edit, :update ,:show] , path_names: { new: 'sign_up' }
 
-  resource :session
+  
   resources :passwords, param: :token
   root to: "homes#top"
   get "home/about" , to: "homes#about" , as: :about
