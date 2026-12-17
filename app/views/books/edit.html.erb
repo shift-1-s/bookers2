@@ -1,21 +1,35 @@
-<h1>Editing Book</h1>
+<div class="container-fluid ">
+  <div class="d-flex justify-content-center">
+    <div class="row mt-3 mb-5">
+      <h1>Editing Book</h1>
 
-<%= form_with model: @book do |f| %>
+      <%= form_with model: @book do |f| %>
+        
+        <div class="mb-2">
+          <%= f.label :title,class:"mb-2" %><br>
+          <%= f.text_field :title,class:"w-100 edit-text" %>
+        </div>
 
-  <h4>Title</h4>
-  <%= f.text_field :title %>
-  
-  <h4>Opinion</h4>
-  <%= f.text_area :body %><br>
-  
-  <%= f.submit 'Update Book' %><br>
+        <div class="mb-2">
+          <%= f.label :Opinion,class:"mb-2" %><br>
+          <%= f.text_area :body,class:"w-100 edit-text" %><br>
+        </div>
 
-  <span>
-    <%= link_to 'Show', book_path(@book) %>
-  </span>
-    |
-  <span>
-    <%= link_to 'Back', books_path %>
-  </span>
-  
-<% end %>
+        <div>
+          <%= f.submit 'Update Book' ,class: "btn btn-success"%><br>
+        </div>
+        
+        <div class="mt-2">
+          <span>
+            <%= link_to 'Show', book_path(@book) %>
+          </span>
+            |
+          <span>
+            <%= link_to 'Back', books_path %>
+          </span>
+        </div>
+        
+      <% end %>
+    </div>
+  </div>
+</div>
