@@ -1,10 +1,22 @@
-<div>
-  <%= flash[:notice] %>
-</div>
+
 
 <div class="container-fluid index-main">
   <div class="d-flex justify-content-center">
     <div class="row index-box">
+      <div>
+        <%= flash[:notice] %>
+      </div>
+
+      <% if @book.errors.any? %>
+        <h2 class="ms-0">
+          <%= @book.errors.count %> errors prohibited this obj from being saved:
+        </h2>
+        <ul class="ms-4">
+          <% @book.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      <% end %>
 
       <div class="col-xl-3">
       <%= render 'books/user', user: @user %>

@@ -8,9 +8,15 @@ class BooksController < ApplicationController
 
   def create
     @book = Book.new(book_params)
+
     @book.user_id = Current.user.id
-    @book.save
-    redirect_to book_path(@book.id), notice: "Book was created successfully."
+    if @book.save
+      redirect_to book_path(@book.id), notice: "Book was created successfully."
+    else
+      @user = Current.user
+      @books = Book.all
+      render 'users/show', status: :unprocessable_entity
+    end  
   end
 
   def show
@@ -24,8 +30,12 @@ class BooksController < ApplicationController
   end
 
   def update
-    @book.update(book_params)
-    redirect_to book_path(@book), notice: "Book was updated successfully."
+    if @book.update(book_params)
+      redirect_to book_path(@book), notice: "Book was updated successfully."
+    else
+      @user = @book.user
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   def destroy
