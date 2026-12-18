@@ -31,8 +31,11 @@ class UsersController < ApplicationController
   end
 
   def update
-    @user.update(user_params)
-    redirect_to user_path(@user), notice: "Your profile was updated successfully."
+    if @user.update(user_params)
+      redirect_to user_path(@user), notice: "Your profile was updated successfully."
+    else
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   private

@@ -1,8 +1,20 @@
 <div class="container-fluid ">
   <div class="d-flex justify-content-center">
-    <div class="row mt-4 mb-5">
-      
+    <div class="row mt-4 mb-5 w-100">
+      <div class="col-xl-4 mx-auto">
         <h2>User info</h2>
+
+        <% if @user.errors.any? %>
+          <h3>
+            <%= @user.errors.count %> errors prohibited this obj from being saved:
+          </h3>
+          <ul>
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        <% end %>
+
         <%= form_with model: @user do |f| %>
           <div class="mt-2">
             <label for="inputName">Name</label><br>
@@ -23,7 +35,7 @@
             <%= f.submit "Update User" ,class: "btn btn-secondary"%>
           </div>
         <% end %>
-      
+      </div>
     </div>
   </div>
 </div>
