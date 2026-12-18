@@ -30,12 +30,16 @@
               </td>
 
               <td>
-                <%= link_to "Edit", edit_book_path(@book) ,class: "btn btn-success btn-sm"%>
+                <% if @book.user == Current.user %>
+                  <%= link_to "Edit", edit_book_path(@book) ,class: "btn btn-success btn-sm"%>
+                <% end %>
               </td>
 
               <td>
-                <%= link_to "Destroy", book_path(@book), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？"},class: "btn btn-danger btn-sm" %>
-              </td>
+                <% if @book.user == Current.user %>
+                  <%= link_to "Destroy", book_path(@book), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？"},class: "btn btn-danger btn-sm" %>
+                <% end %>
+                </td>
             <tr>
           </tbody>
         </table>
