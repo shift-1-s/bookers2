@@ -21,7 +21,7 @@ class UsersController < ApplicationController
     @user = User.new(user_params)
     if @user.save
       start_new_session_for @user
-      redirect_to user_path(@user), notice: "ようこそ！登録が完了しました！"
+      redirect_to user_path(@user), notice: "Welcome! You have signed up successfully."
     else
       render :new, status: :unprocessable_entity
     end
@@ -32,7 +32,7 @@ class UsersController < ApplicationController
 
   def update
     @user.update(user_params)
-    redirect_to user_path(@user)
+    redirect_to user_path(@user), notice: "Your profile was updated successfully."
   end
 
   private

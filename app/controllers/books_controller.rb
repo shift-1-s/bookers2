@@ -10,7 +10,7 @@ class BooksController < ApplicationController
     @book = Book.new(book_params)
     @book.user_id = Current.user.id
     @book.save
-    redirect_to book_path(@book.id)
+    redirect_to book_path(@book.id), notice: "Book was created successfully."
   end
 
   def show
@@ -25,7 +25,7 @@ class BooksController < ApplicationController
 
   def update
     @book.update(book_params)
-    redirect_to book_path(@book)
+    redirect_to book_path(@book), notice: "Book was updated successfully."
   end
 
   def destroy

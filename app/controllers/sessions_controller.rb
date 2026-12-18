@@ -8,14 +8,14 @@ class SessionsController < ApplicationController
   def create
     if (user = User.find_by(name: params[:name]))&.authenticate(params[:password])
       start_new_session_for user
-      redirect_to user_path(user)
+      redirect_to user_path(user), notice: "Logged in successfully."
     else
-      redirect_to new_session_path, alert: "Try another email address or password."
+      redirect_to new_session_path
     end
   end
 
   def destroy
     terminate_session
-    redirect_to root_path, status: :see_other
+    redirect_to root_path, notice: "Logged out successfully.",  status: :see_other
   end
 end
