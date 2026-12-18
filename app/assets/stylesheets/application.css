@@ -53,11 +53,11 @@ header .container-fluid {
 }
 
 .book-table tbody td {
-  padding: 12px;
+  padding: 12px !important;
 }
 
 .book-table tbody tr:last-child td {
-  border-bottom: none;
+  border-bottom: none ;
 }
 
 .book-table th:nth-child(1),
