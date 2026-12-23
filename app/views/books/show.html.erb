@@ -68,11 +68,14 @@
         </table>
         <div>
           <% @book.book_comments.each do |book_comment| %>
-            <div class="d-flex align-items-center">
-              <p class="me-0"><%= image_tag book_comment.user.get_profile_image(100,100) %></p>
+            <div class="d-flex align-items-center mb-0">
+              <p class="me-0"><%= image_tag book_comment.user.get_profile_image(70,70) %></p>
               <span class="me-0"><%= book_comment.comment %></span>
-              <%= link_to "Destroy", book_book_comment_path(book_comment.book, book_comment),class: "text-decoration-none btn btn-danger btn-sm ms-3", data: { turbo_method: :delete }  %>
+              <% if book_comment.user == Current.user %>
+                <%= link_to "Destroy", book_book_comment_path(book_comment.book, book_comment),class: "text-decoration-none btn btn-danger btn-sm ms-3", data: { turbo_method: :delete }  %>
+              <% end %>
             </div>
+            <%= link_to @book.user.name, user_path(@book.user), class: "text-decoration-none" %>
           <% end %>
         </div>
         <div>

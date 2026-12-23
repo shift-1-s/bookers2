@@ -8,6 +8,16 @@ class BookCommentsController < ApplicationController
     redirect_to book_path(book)
   end
 
+  def destroy
+    @book_comment = BookComment.find(params[:id])
+    if @book_comment.user == Current.user
+      @book_comment.destroy
+      redirect_back fallback_location: book_path(params[:book_id])
+    else
+    redirect_back fallback_location: book_path(params[:book_id])
+    end
+  end
+
   private
 
   def book_comment_params
