@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   resources :books, only: [:new, :create, :edit, :update, :index, :show, :destroy] do 
-    resource :favorite, only: [:create, :destroy]  
+    resource :favorite, only: [:create, :destroy] 
+    resources :book_comments, only: [:create, :destroy]
   end
     # get "/users/sign_in", to: "sessions#new", as: :new_session
   # post "/users/sign_in", to: "sessions#create", as: :session

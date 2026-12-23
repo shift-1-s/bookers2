@@ -23,6 +23,7 @@ class BooksController < ApplicationController
     @book = Book.find(params[:id])
     @user = @book.user
     @books = @user.books
+    @book_comment = BookComment.new
   end
 
   def edit
