@@ -7,7 +7,13 @@ Rails.application.routes.draw do
   # post "/users/sign_in", to: "sessions#create", as: :session
   # delete "/users", to: "sessions#destroy"
   resource :session, only: [:new, :create, :destroy]
-  resources :users, only: [:new, :create, :index, :edit, :update ,:show] , path_names: { new: 'sign_up' }
+  resources :users, only: [:new, :create, :index, :edit, :update ,:show] , path_names: { new: 'sign_up' } do
+    member do
+      get :followings, :followers
+    end
+    resources :relationships, only: [:create, :destroy]
+  end
+
 
   
   resources :passwords, param: :token

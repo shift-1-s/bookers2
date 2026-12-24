@@ -27,4 +27,8 @@ class User < ApplicationRecord
     
     profile_image.variant(resize_to_limit: [width, height]).processed
   end
+
+  def is_followed_by?(user)
+    passive__relationships.find_by(followed_id: user.id).present?
+  end
 end

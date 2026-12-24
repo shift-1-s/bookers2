@@ -38,6 +38,17 @@ class UsersController < ApplicationController
     end
   end
 
+  def followers
+    @user = User.find(params[:id])
+    @users = @user.followings
+  end
+
+  def followings
+    # フォローされている人の一覧
+    @user = User.find(params[:id])
+    @users = @user.followers
+  end
+
   private
  
   def user_params
