@@ -1,0 +1,27 @@
+<h2>Follow User</h2>
+<% if @users.empty? %>
+      <P>ユーザーはいません</P>
+<% else %>
+  <table class="table book-table table-hover">
+    <thead>
+      <tr>
+        <th>image</th>
+        <th>name</th>
+        <th></th>
+        <th></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= image_tag user.get_profile_image(80, 80) %></td>
+          <td><%= user.name %></td>
+          <td><P>フォロー数：<%= user.followings.count %></P></td>
+          <td><P>フォロワー数：<%= user.followers.count %></P></td>
+          <td><%= link_to 'Show', user_path(user) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
