@@ -22,6 +22,8 @@
               <th>image</th>
               <th>name</th>
               <th></th>
+              <th></th>
+              <th></th>
             </tr>
           </thead>
 
@@ -30,6 +32,14 @@
               <tr>
                 <td><%= image_tag user.get_profile_image(80, 80) %></td>
                 <td><%= user.name %></td>
+                <td><P>フォロワー数：<%= user.followers.count %></P></td>
+                <td>      
+                  <% if user.is_followed_by?(Current.user) %>
+                      <%= link_to "フォロー解除",user_relationship_path(user, Current.user.active_relationships.find_by(followed_id: user.id)),class: "text-decoration-none", data: { turbo_method: :delete } %>
+                    <% else %>
+                      <%= link_to "フォローする", user_relationships_path(user),class: "text-decoration-none", data: { turbo_method: :post } %>
+                  <% end %>
+                </td>
                 <td><%= link_to 'Show', user_path(user) %></td>
               </tr>
             <% end %>
@@ -41,3 +51,6 @@
     </div>
   </div>
 </div>
+
+
+

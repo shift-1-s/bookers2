@@ -44,7 +44,6 @@ class UsersController < ApplicationController
   end
 
   def followings
-    # フォローされている人の一覧
     @user = User.find(params[:id])
     @users = @user.followers
   end
