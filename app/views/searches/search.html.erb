@@ -1,2 +1,31 @@
-<h1>Searches#search</h1>
-<p>Find me in app/views/searches/search.html.erb</p>
+<h1>Books search for "#<%= @content %>"</h1>
+
+<table class="table book-table">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Title</th>
+      <th>Opinion</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @records.each do |book| %>
+      <tr>
+        <td>
+          <%= image_tag book.user.get_profile_image(80, 80) %>
+        </td>
+
+        <td>
+          <%= link_to book.title, book_path(book) %>
+        </td>
+
+        <td>
+          <%= book.body %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+
+</table>
+

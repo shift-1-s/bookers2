@@ -76,7 +76,14 @@
       </nav>
     </header>
 
-      <%= render 'layouts/search' %>
+    <body>
+      <% if authenticated? %>
+        <div class="d-flex justify-content-center align-items-center h-100 mt-3">
+          <%= render 'layouts/search' %>
+        </div>
+      <% end %>
+    </body>
+
 
     <%= yield %>
 
